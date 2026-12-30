@@ -1,0 +1,12 @@
+<!doctype html><html><head><link rel="stylesheet" href="../styles/assistant.css"></head><body style="background:#444"><div id="journal"></div><script type="module">
+const make=(id,folder,name,content,ownership=0)=>({id,uuid:"JournalEntry."+id,name,folder,pages:[{id:"p"+id,uuid:"JournalEntry."+id+".JournalEntryPage.p"+id,name:"Opening",type:"text",sort:0,toObject:()=>({text:{content,format:1},ownership:{default:ownership}})}],toObject:()=>({ownership:{default:ownership},sort:0})});
+window.calls=[];window.created=[];window.requests=[];
+const handlers={};window.Hooks={once:(n,f)=>handlers[n]=f,on:(n,f)=>handlers[n]=f};
+const mod={};window.game={user:{isGM:new URL(location.href).searchParams.get("player")!=="1"},world:{id:"test",title:"The Mock World"},version:"13.351",system:{id:"dnd5e"},modules:new Map([["ai-campaign-assistant",mod]]), folders:[{id:"a",name:"Campaign",type:"JournalEntry"},{id:"b",name:"Chapter",folder:{id:"a"},type:"JournalEntry"},{id:"c",name:"Unrelated",type:"JournalEntry"}],journal:[make("first",{id:"a"},"The first chapter",'<p>Read aloud <img src="resources/portrait.png"> @UUID[Actor.foo]{Ally}</p>'),make("second",{id:"b"},"Second chapter","<p>Secret GM material</p>"),make("third",{id:"c"},"Do not export","<p>Unselected material</p>")],packs:new Map([["world.selected",{collection:"world.selected",title:"Selected pack",documentName:"JournalEntry",getDocuments:async()=>{calls.push("selected");return [make("pack1",null,"Pack journal","<p>Pack text</p>")];}}],["world.other",{collection:"world.other",title:"Other pack",documentName:"JournalEntry",getDocuments:async()=>{calls.push("other");return [];}}]])};
+window.ui={journal:{element:document.getElementById("journal")},notifications:{error:console.error}};
+window.foundry={utils:{getRoute:p=>"/"+p}};
+window.CONFIG={Folder:{documentClass:{create:async d=>({id:"freshfolder",...d})}},JournalEntry:{documentClass:{createDocuments:async d=>{created.push(...d);return d;}}}};
+await import("../scripts/main.mjs");
+handlers.ready();
+window.ready=true;
+</script></body></html>

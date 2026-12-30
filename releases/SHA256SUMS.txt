@@ -1,0 +1,2 @@
+c44ff383a2fdb1500bccd95b274765d3858f32397d8bf4bd4b3a1189e1b574b5  ai-campaign-assistant-0.1.0.zip
+49c26202f7708b1d95d44c69ffbb4c2e6a9c75ea064e4358a81420c69262be5b  ai-campaign-assistant-0.1.0-source.zip

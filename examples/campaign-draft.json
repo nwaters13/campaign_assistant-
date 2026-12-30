@@ -1,0 +1,13 @@
+{
+  "schema": "aca.draft.v1",
+  "title": "The Test Campaign",
+  "journals": [
+    {
+      "name": "Chapter One — A Door in the Mist",
+      "pages": [
+        {"name":"Overview","type":"text","audience":"gm","html":"<h2>Adventure overview</h2><p>A fictional test scenario. The original source journals are left untouched.</p><aside class=\"aca-gm-note\"><h3>GM notes</h3><p>Reveal the key only after the players inspect the door.</p></aside>"},
+        {"name":"Player-facing opening draft","type":"text","audience":"player-draft","html":"<blockquote class=\"aca-readaloud\"><p>The road winds through a field of mist. A weathered stone arch rises from the grass.</p></blockquote><p>Check this page before sharing it.</p>"}
+      ]
+    }
+  ]
+}
