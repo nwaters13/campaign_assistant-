@@ -16,14 +16,14 @@ with sync_playwright() as pw:
  page.goto(url);page.wait_for_function("window.ready")
  page.get_by_role("button",name="AI Campaign Assistant").click()
  assert page.get_by_text("Nothing selected.").is_visible()
- assert page.get_by_role("button",name="Download reviewed JSON").is_disabled()
+ assert not page.get_by_role("link",name="Download reviewed JSON").is_visible()
  page.get_by_label("Campaign",exact=True).check()
  page.get_by_label("Selected pack (world.selected)",exact=True).check()
  page.get_by_role("button",name="Prepare export preview").click()
  page.get_by_text("3 journals · 3 pages",exact=False).wait_for()
  assert page.evaluate("calls")==["selected"]
  assert not any("/resources/portrait.png" in x for x in network), network
- with page.expect_download() as info: page.get_by_role("button",name="Download reviewed JSON").click()
+ with page.expect_download() as info: page.get_by_role("link",name="Download reviewed JSON").click()
  archive=json.loads(pathlib.Path(info.value.path()).read_text())
  assert {x["name"] for x in archive["journals"]}=={"The first chapter","Second chapter","Pack journal"}
  assert archive["assets"][0]["path"]=="resources/portrait.png"
@@ -55,6 +55,26 @@ with sync_playwright() as pw:
  assert not page.evaluate("window.hacked")
  assert not errors, errors
  page.close()
+ # Simulate a real-sized export: 1674 pages and approximately 19 MiB of text.
+ large=browser.new_page(accept_downloads=True)
+ large.goto(url+"?large=1");large.wait_for_function("window.ready")
+ large.get_by_role("button",name="AI Campaign Assistant").click()
+ large.get_by_label("Campaign",exact=True).check()
+ large.get_by_role("button",name="Prepare export preview").click()
+ large.get_by_text("1674 journals · 1674 pages",exact=False).wait_for()
+ link=large.get_by_role("link",name="Download reviewed JSON")
+ assert link.get_attribute("href").startswith("blob:")
+ with large.expect_download() as result: link.click()
+ data=pathlib.Path(result.value.path()).read_bytes()
+ parsed=json.loads(data)
+ assert len(parsed["journals"])==1674 and 18*1024*1024<len(data)<32*1024*1024,len(data)
+ # New Save As path uses a file picker, not a URL, and writes exactly the same bytes.
+ large.evaluate("""() => { window.savedBytes=0; window.showSaveFilePicker=async()=>({createWritable:async()=>({write:async b=>{window.savedBytes=b.size},close:async()=>{}})}); }""")
+ if large.get_by_role("button",name="Save JSON as…").is_visible():
+  large.get_by_role("button",name="Save JSON as…").click()
+  large.get_by_text("Saved test-aca-",exact=False).wait_for()
+  assert large.evaluate("savedBytes")==len(data)
+ large.close()
  p=browser.new_page();p.goto(url+"?player=1");p.wait_for_function("window.ready")
  assert p.get_by_role("button",name="AI Campaign Assistant").count()==0
  assert not p.evaluate("Boolean(game.modules.get('ai-campaign-assistant').api)")

@@ -93,11 +93,39 @@ export function openAssistant(){
   }
   const stat=el("p","Nothing selected.","aca-status"), report=el("div",undefined,"aca-report"), controls=el("div",undefined,"aca-buttons");exportPane.append(controls,stat,report);
   let bundle=null,encoded=null,busy=false;
-  const dl=button("Download reviewed JSON",()=>{if(bundle&&encoded)download(encoded,slug(bundle.world.id)+"-aca-"+bundle.createdAt.slice(0,10)+".json");});dl.disabled=true;
+  // Keep the URL alive through the reviewed export. A real link inside the
+  // modal avoids synthetic clicks on the inert document behind showModal().
+  let exportURL=null,exportBlob=null,exportName=null;
+  const dl=el("a","Download reviewed JSON","aca-download");dl.hidden=true;
+  const save=button("Save JSON as…",async()=>{
+    if(!exportBlob||!exportName)return;
+    requireGM();
+    const blob=exportBlob,name=exportName;
+    try{
+      const handle=await window.showSaveFilePicker({suggestedName:name,types:[{description:"Campaign archive JSON",accept:{"application/json":[".json"]}}]});
+      const writable=await handle.createWritable();
+      try{await writable.write(blob);await writable.close();}catch(error){try{await writable.abort();}catch{}throw error;}
+      stat.textContent="Saved "+name+" locally. No data uploaded.";
+    }catch(e){
+      if(e.name!=="AbortError")stat.textContent="Save As unavailable: "+e.message+". Use Download reviewed JSON or right-click it and choose Save Link As.";
+    }
+  });save.hidden=true;
+  const canSave=typeof window.showSaveFilePicker==="function";
+  const releaseExport=()=>{
+    dl.hidden=true;dl.removeAttribute("href");dl.removeAttribute("download");save.hidden=true;
+    // Retain old URLs long enough for a browser download already in flight.
+    if(exportURL){const old=exportURL;setTimeout(()=>URL.revokeObjectURL(old),600000);}
+    exportURL=null;exportBlob=null;exportName=null;
+  };
+  dlg.addEventListener("close",releaseExport);
+  dl.addEventListener("click",e=>{
+    if(!exportURL||!game.user?.isGM){e.preventDefault();return;}
+    stat.textContent="Download requested: "+exportName+". Check your browser downloads. If it fails, right-click the link and choose Save Link As"+(canSave?", or use Save JSON as…":"")+".";
+  });
   const print=button("Print preview",()=>{try{if(bundle)printArchive(bundle,imageToggle.checked);}catch(e){stat.textContent=e.message;}});print.disabled=true;
   const imageToggle=checkRow("Load referenced local images in print preview","yes","printimages",exportPane);
   const preview=button("Prepare export preview",async()=>{
-    if(busy)return;busy=true;preview.disabled=true;dl.disabled=true;print.disabled=true;report.replaceChildren();stat.textContent="Reading only selected journals and packs…";
+    if(busy)return;busy=true;preview.disabled=true;releaseExport();print.disabled=true;report.replaceChildren();stat.textContent="Reading only selected journals and packs…";
     const selected={folderIds:selectValues(selector,"folder"),journalIds:selectValues(selector,"journal"),packIds:selectValues(selector,"pack"),recursive:recursive.checked,unfiled:selectValues(selector,"unfiled").length>0};
     for(const x of selector.querySelectorAll("input"))x.disabled=true;
     try{
@@ -110,12 +138,15 @@ export function openAssistant(){
         const row=el("div",undefined,"aca-asset");row.append(el("span",a.path));
         if(a.localImage)row.append(button("Download",async(e)=>{const btn=e.currentTarget;btn.disabled=true;try{await downloadAsset(a);}catch(err){stat.textContent=err.message;}finally{btn.disabled=false;}}));details.append(row);
       }report.append(details);}
-      dl.disabled=false;print.disabled=false;
+      exportName=slug(bundle.world.id)+"-aca-"+bundle.createdAt.slice(0,10)+".json";
+      exportBlob=new Blob([encoded],{type:"application/json"});
+      exportURL=URL.createObjectURL(exportBlob);
+      dl.href=exportURL;dl.download=exportName;dl.hidden=false;save.hidden=!canSave;print.disabled=false;
     }catch(e){bundle=null;encoded=null;stat.textContent="Export halted: "+e.message;}
     finally{busy=false;preview.disabled=false;for(const x of selector.querySelectorAll("input"))x.disabled=false;}
   });
-  selector.addEventListener("change",e=>{if(e.target.type!=="checkbox")return;bundle=null;encoded=null;report.replaceChildren();dl.disabled=true;print.disabled=true;stat.textContent="Selection changed. Prepare a new preview.";});
-  controls.append(preview,dl,print);
+  selector.addEventListener("change",e=>{if(e.target.type!=="checkbox")return;bundle=null;encoded=null;report.replaceChildren();releaseExport();print.disabled=true;stat.textContent="Selection changed. Prepare a new preview.";});
+  controls.append(preview,dl,save,print);
   // Publisher accepts only a restricted draft schema, never raw document exports.
   importPane.append(el("h3","Import reviewed campaign draft"),el("p","Bring back an aca.draft.v1 JSON from your assistant. All new entries and pages have default NONE ownership. Originals are not updated, and no draft is shared with players."));
   const inp=el("input");inp.type="file";inp.accept=".json,application/json";importPane.append(inp);

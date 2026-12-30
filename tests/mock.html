@@ -6,6 +6,11 @@ const mod={};window.game={user:{isGM:new URL(location.href).searchParams.get("pl
 window.ui={journal:{element:document.getElementById("journal")},notifications:{error:console.error}};
 window.foundry={utils:{getRoute:p=>"/"+p}};
 window.CONFIG={Folder:{documentClass:{create:async d=>({id:"freshfolder",...d})}},JournalEntry:{documentClass:{createDocuments:async d=>{created.push(...d);return d;}}}};
+if(new URL(location.href).searchParams.get("large")==="1"){
+  game.journal=Array.from({length:1674},(_,i)=>make("large"+i,{id:"a"},"Journal "+i,"<p>"+"X".repeat(11200)+"</p>"));
+  // The native dialog is mocked; the write call is verified by the test.
+  window.showSaveFilePicker=async()=>({createWritable:async()=>({write:async b=>{window.savedBytes=b.size},close:async()=>{}})});
+}
 await import("../scripts/main.mjs");
 handlers.ready();
 window.ready=true;

@@ -1,5 +1,5 @@
 # AI Campaign Assistant
-**Version 0.1.0 — public test build for Foundry VTT 13.351**
+**Version 0.1.1 — public test build for Foundry VTT 13.351**
 
 A system-independent GM-side archive and journal publishing companion. It is not an AI service, does not call an AI API, and does not give ChatGPT direct access to Foundry. The GM chooses what leaves the world and what comes back. Designed to coexist with HyperShelf and Journal Folio.
 
@@ -54,3 +54,6 @@ The manifest points to the versioned ZIP in the repository's releases directory.
 
 ## Compatibility and testing
 Target: latest v13 stable build listed by Foundry, 13.351. Manifest limits compatibility to version 13; no live Foundation license or production server was available in the build environment. See TESTING.md for test results and the remaining real-world acceptance checklist. This software is a private test build, not a live verification or guaranteed production release.
+
+### Download troubleshooting (0.1.1)
+The reviewed JSON now has a persistent clickable browser download link inside the dialog. Right-click it and choose Save Link As if a normal click fails. Supported secure Chromium browsers also show Save JSON as… to write directly to a locally chosen file. No server directory or new endpoint is used. Check browser download errors if neither succeeds.

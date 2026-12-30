@@ -1,1 +1,9 @@
-{"name":"ai-campaign-assistant","version":"0.1.0","private":true,"type":"module","scripts":{"test":"node --test tests/core.test.mjs"}}
+{
+  "name": "ai-campaign-assistant",
+  "version": "0.1.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/core.test.mjs"
+  }
+}

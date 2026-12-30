@@ -1,4 +1,4 @@
-# Validation report — 0.1.0
+# Validation report — 0.1.1
 
 Target: Foundry VTT 13.351 (latest official v13 release listed on December 30, 2026).
 Status: private test build; not tested inside a licensed live Foundry server.
@@ -15,6 +15,11 @@ node --test tests/core.test.mjs
 # Python Playwright + a compatible local Chromium binary:
 CHROMIUM_PATH=/path/to/chromium python tests/browser_test.py
 ```
+
+## 0.1.1 download regression
+- A real visible download link inside the modal was tested with 1,674 synthetic journal pages and a JSON archive above 18 MiB. Browser download completed and parsed with every record accounted for.
+- Save JSON as… was tested using a mocked native file-picker handle and exact byte-count assertion; the actual operating-system picker remains to be verified on the user’s browser.
+- No archive content or generated blob URLs are transmitted to the server.
 
 ## Test-world acceptance (still required)
 1. Install and enable on Foundry v13.351 with a test world/backup. Try journal-sidebar button and GM Script macro fallback.
