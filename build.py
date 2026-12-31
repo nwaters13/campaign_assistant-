@@ -5,7 +5,8 @@ import hashlib, json
 root=Path(__file__).resolve().parent
 version=json.loads((root/"module.json").read_text())["version"]
 out=root/"dist";out.mkdir(exist_ok=True)
-runtime=["module.json","scripts/core.mjs","scripts/main.mjs","styles/assistant.css","README.md"]
+runtime=["module.json","scripts/core.mjs","scripts/main.mjs","styles/assistant.css","styles/codex.css","README.md","art/lorenda-goldleif.webp"]
+runtime += [str(f.relative_to(root)) for f in sorted((root/"fonts").iterdir()) if f.is_file()]
 source=runtime+["DESIGN.md","TESTING.md","examples/campaign-draft.json","package.json",".gitignore","build.py","tests/core.test.mjs","tests/mock.html","tests/browser_test.py","resources/portrait.png"]
 files=[]
 for suffix, paths in [("",runtime),("-source",source)]:

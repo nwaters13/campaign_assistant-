@@ -1,4 +1,4 @@
-<!doctype html><html><head><link rel="stylesheet" href="../styles/assistant.css"></head><body style="background:#444"><div id="journal"></div><script type="module">
+<!doctype html><html><head><link rel="stylesheet" href="../styles/assistant.css"><link rel="stylesheet" href="../styles/codex.css"></head><body style="background:#444"><div id="journal"></div><script type="module">
 const make=(id,folder,name,content,ownership=0)=>({id,uuid:"JournalEntry."+id,name,folder,pages:[{id:"p"+id,uuid:"JournalEntry."+id+".JournalEntryPage.p"+id,name:"Opening",type:"text",sort:0,toObject:()=>({text:{content,format:1},ownership:{default:ownership}})}],toObject:()=>({ownership:{default:ownership},sort:0})});
 window.calls=[];window.created=[];window.requests=[];
 const handlers={};window.Hooks={once:(n,f)=>handlers[n]=f,on:(n,f)=>handlers[n]=f};

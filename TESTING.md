@@ -34,3 +34,6 @@ No production credentials, data or assets were used in the tests.
 
 ## 0.1.2 regression
 - Native page title display defaults off for both text and image pages, with explicit opt-in. Node test verifies both paths; browser integration checks the default private create payload. Existing journals remain untouched.
+
+## v0.1.3
+Chromium regression includes unique secret IDs (source IDs discarded), scoped CSS and the local cover resource. Ordinary journal styling is unmodified. The live licensed Foundry v13 world remains the final acceptance test.

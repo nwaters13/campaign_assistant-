@@ -1,5 +1,5 @@
 # AI Campaign Assistant
-**Version 0.1.2 — public test build for Foundry VTT 13.351**
+**Version 0.1.3 — public test build for Foundry VTT 13.351**
 
 A system-independent GM-side archive and journal publishing companion. It is not an AI service, does not call an AI API, and does not give ChatGPT direct access to Foundry. The GM chooses what leaves the world and what comes back. Designed to coexist with HyperShelf and Journal Folio.
 
@@ -50,7 +50,7 @@ In Foundry Setup → Add-on Modules → Install Module, paste this manifest URL:
 https://raw.githubusercontent.com/nwaters13/campaign_assistant-/main/module.json
 ```
 
-The manifest points to the versioned ZIP in the repository's releases directory. The ZIP has the module manifest at its root. This public test package contains only program code and synthetic fixtures, never campaign data. For manual installation, unzip the versioned package into `Data/modules/ai-campaign-assistant/`. After installation enable the module in a test world.
+The manifest points to the versioned ZIP in the repository's releases directory. The ZIP has the module manifest at its root. This public test package contains program code, licensed fonts, decorative non-secret theme artwork, and synthetic fixtures, never campaign archives or DM material. For manual installation, unzip the versioned package into `Data/modules/ai-campaign-assistant/`. After installation enable the module in a test world.
 
 ## Compatibility and testing
 Target: latest v13 stable build listed by Foundry, 13.351. Manifest limits compatibility to version 13; no live Foundation license or production server was available in the build environment. See TESTING.md for test results and the remaining real-world acceptance checklist. This software is a private test build, not a live verification or guaranteed production release.
@@ -60,3 +60,7 @@ The reviewed JSON now has a persistent clickable browser download link inside th
 
 ### Page title display (0.1.2)
 Newly imported journal pages leave Foundry’s native Display Page Title unchecked by default. The page name remains visible in navigation; authored headings stay in the content. Enable the optional Display Foundry page titles checkbox before creating a draft if desired. Existing documents are never modified.
+
+### Optional Nightshade Codex theme (0.1.3)
+The existing module now includes the approved parchment styling, antique headings, serif body text, drop caps, tables and optional author portrait. It styles only explicitly marked `<article class="aca-lore">` pages (cover: `<article class="aca-lore aca-art">`); ordinary journals and existing content/permissions are unchanged. The fonts are local Cormorant Garamond and Lora, with IM Fell English and Alegreya preferred if installed by the viewer. No external requests are needed. Font license texts are in fonts/. The CSS intentionally never changes secret visibility.
+New imports generate fresh, unique, safe IDs for native `<section class="secret">` blocks so Foundry's Reveal/Hide controls can target them. Previously imported content is never migrated or edited; reimport a new draft if desired. Keep truly private material in GM-only journals; native secret sections control display, not independent document access. No campaign chapter JSON is packaged.

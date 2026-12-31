@@ -38,7 +38,7 @@ with sync_playwright() as pw:
  assert any("/resources/portrait.png" in x for x in network)
  network.clear()
  page.get_by_role("button",name="Journal Publisher").click()
- draft={"schema":"aca.draft.v1","title":"Review","journals":[{"name":"A new chapter","_id":"original","ownership":{"default":3},"pages":[{"name":"Opening","type":"text","audience":"player-draft","html":'<h2>Opening</h2><p>Read aloud</p><script>window.hacked=1</script><img src="resources/portrait.png" onerror="window.hacked=1"><img src="https://evil.invalid/pixel.png"><a href="javascript:alert(1)">bad link</a>@UUID[Macro.bad]{bad} @UUID[Actor.foo]{ally}'}]}]}
+ draft={"schema":"aca.draft.v1","title":"Review","journals":[{"name":"A new chapter","_id":"original","ownership":{"default":3},"pages":[{"name":"Opening","type":"text","audience":"player-draft","html":'<article class="aca-lore"><h2>Opening</h2><p>Read aloud</p><section class="secret" id="bad ID"><p>Private first note</p></section><section class="secret" id="bad ID"><p>Private second note</p></section></article><script>window.hacked=1</script><img src="resources/portrait.png" onerror="window.hacked=1"><img src="https://evil.invalid/pixel.png"><a href="javascript:alert(1)">bad link</a>@UUID[Macro.bad]{bad} @UUID[Actor.foo]{ally}'}]}]}
  page.locator("input[type=file]").set_input_files({"name":"draft.json","mimeType":"application/json","buffer":json.dumps(draft).encode()})
  page.get_by_text("Draft validated.",exact=False).wait_for()
  assert page.get_by_role("button",name="Create NEW private journals").is_disabled()
@@ -54,6 +54,18 @@ with sync_playwright() as pw:
  assert "onerror" not in html and "<script" not in html and 'src="https:' not in html and "javascript:" not in html and "@UUID[Macro" not in html
  assert "@UUID[Actor.foo]" in html and 'src="resources/portrait.png"' in html
  assert not page.evaluate("window.hacked")
+ import re
+ ids=re.findall(r'<section class="secret" id="(secret-[a-f0-9]{16}-[0-9]+)">',html)
+ assert len(ids)==2 and len(set(ids))==2 and "bad ID" not in html
+ assert '<article class="aca-lore">' in html
+ # Test real shipped CSS on a Codex page, side by side with an ordinary journal.
+ page.evaluate("""() => {const d=document.createElement('div');d.id='style-check';d.innerHTML='<div id="ordinary"><h1>Ordinary</h1><p>Text</p></div><article class="aca-lore"><h1>Codex</h1><p>Text</p></article><article class="aca-lore aca-art"><h1>Cover</h1></article>';document.body.append(d)}""")
+ page.evaluate("document.fonts.ready")
+ style=page.evaluate("""() => ({normal:getComputedStyle(document.querySelector('#ordinary')).fontFamily, codex:getComputedStyle(document.querySelector('#style-check article')).fontFamily, cover:getComputedStyle(document.querySelector('#style-check .aca-art'),'::before').backgroundImage, color:getComputedStyle(document.querySelector('#style-check article h1')).color})""")
+ assert "Codex Lora" in style["codex"] and "Codex Lora" not in style["normal"]
+ assert "lorenda-goldleif.webp" in style["cover"] and style["color"]=="rgb(119, 43, 36)"
+ assert not any("evil.invalid" in x for x in network)
+ page.locator('#style-check').evaluate("node=>node.remove()")
  assert not errors, errors
  page.close()
  # Simulate a real-sized export: 1674 pages and approximately 19 MiB of text.

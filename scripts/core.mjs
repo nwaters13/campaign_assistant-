@@ -109,6 +109,9 @@ const classes=new Set(["aca-readaloud","aca-gm-note","aca-lore","aca-encounter",
 export function sanitize(html,dom=globalThis.document,{images=true}={}) {
   if(!dom) throw new Error("Browser DOM required");
   const t=dom.createElement("template");t.innerHTML=String(html??"");
+  // Native Foundry reveal/hide controls select section.secret[id]. Never trust imported IDs.
+  const nonce=Array.from(globalThis.crypto.getRandomValues(new Uint8Array(8)), b=>b.toString(16).padStart(2,"0")).join("");
+  let secretNumber=0;
   function clean(node,parent) {
     if(node.nodeType===3){parent.append(parent.ownerDocument.createTextNode(node.textContent));return;}
     if(node.nodeType!==1)return;
@@ -122,6 +125,7 @@ export function sanitize(html,dom=globalThis.document,{images=true}={}) {
     const e=parent.ownerDocument.createElement(tag);
     const selected=(node.getAttribute("class")??"").split(/\s+/).filter(x=>classes.has(x));
     if(selected.length)e.className=selected.join(" ");
+    if(tag==="section" && selected.includes("secret"))e.id="secret-"+nonce+"-"+(++secretNumber);
     if(tag==="img"){e.setAttribute("src",node.getAttribute("src"));e.alt=node.getAttribute("alt")||"";}
     if(tag==="td"||tag==="th")for(const a of ["colspan","rowspan"]){const v=Number(node.getAttribute(a));if(v>0&&v<=20&&Number.isInteger(v))e.setAttribute(a,String(v));}
     // Preserve only Foundry document UUID links; no executable link handlers or external URLs.

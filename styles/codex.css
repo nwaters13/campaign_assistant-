@@ -1,0 +1,21 @@
+@font-face{font-family:Codex Cormorant;src:url("../fonts/CormorantGaramond_700Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:Codex Lora;src:url("../fonts/Lora_400Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:Codex Lora;src:url("../fonts/Lora_400Regular_Italic.ttf") format("truetype");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:Codex Lora;src:url("../fonts/Lora_700Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+article.aca-lore{color:#32271e;background:radial-gradient(ellipse at 50% 20%,#faf1dc,#e9d7af 95%);border:1px solid #b89a62;border-radius:3px;padding:clamp(1rem,3.5vw,2.1rem);font:400 15.5px/1.8 Alegreya,"Codex Lora",Georgia,serif;box-shadow:inset 0 0 25px #6e431b14;overflow-wrap:anywhere}
+article.aca-lore h1,article.aca-lore h2,article.aca-lore h3,article.aca-lore h4{font-family:"IM Fell English","Codex Cormorant",Georgia,serif;font-weight:700;color:#772b24;line-height:1.14;margin:1.1em 0 .45em;text-shadow:none;text-transform:none;letter-spacing:.015em}
+article.aca-lore>h1{font-size:2.3rem;font-variant:small-caps;letter-spacing:.035em;border-bottom:1px solid #a98a47;padding-bottom:.2em;margin:0 0 .6em}
+article.aca-lore h2{font-size:1.65rem;border-bottom:1px solid #b69a65;padding-bottom:.14em}
+article.aca-lore h3{font-size:1.4rem}
+article.aca-lore>p:first-of-type:not(:has(>em)):first-letter,article.aca-lore.aca-art>hr+p:first-letter{font-family:"IM Fell English","Codex Cormorant",Georgia,serif;font-weight:700;font-size:3.1em;float:left;line-height:.8;margin:.12em .1em 0 0;color:#772b24}
+article.aca-lore p{margin:.65em 0}
+article.aca-lore img{max-width:100%;height:auto;border:1px solid #b69a65;box-shadow:0 3px 9px #4b331d45;margin:.6em 0}
+article.aca-lore hr{border:0;border-top:1px solid #b69a65;margin:1.25em 0}
+article.aca-lore table{font-size:.92em;border-collapse:collapse;width:100%;margin:1em 0;color:#32271e}
+article.aca-lore th{text-align:left;background:#d6c197;color:#4c3025;padding:.5em;border-bottom:1px solid #a98a47}
+article.aca-lore td{padding:.45em .55em}
+article.aca-lore tr:nth-child(even){background:#cfdbbf}
+article.aca-lore blockquote{border-left:3px solid #a98a47;background:#efe2c6;padding:.6em .8em;margin:1em 0;color:#4b3226}
+article.aca-lore section.secret{border-left:3px solid #526c48;padding:.65em .9em;background:#d6e0c6;color:#243322}
+article.aca-lore .content-link{color:#6c2d26}
+article.aca-lore.aca-art::before{content:"";display:block;width:min(100%,300px);aspect-ratio:2/3;background:url("../art/lorenda-goldleif.webp") center/cover no-repeat;border:1px solid #b69a65;margin:0 auto 1.3rem;box-shadow:0 4px 10px #4b331d45}
