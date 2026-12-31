@@ -38,3 +38,9 @@ test("draft payload always new private document and pages; no imported ids/flags
   const out=draftDocuments({journals:[{name:"Chapter",_id:"old",pages:[{name:"Test",type:"text",html:"<p>New</p>",audience:"player-draft",_id:"old"}]}]},"fresh");
   assert.equal(out[0].folder,"fresh");assert.deepEqual(out[0].ownership,{default:0});assert.deepEqual(out[0].pages[0].ownership,{default:0});assert.ok(!("_id" in out[0]));assert.ok(!("_id" in out[0].pages[0]));
 });
+
+test("native page title display is off by default, with explicit opt-in",()=>{
+  const v={journals:[{name:"Chapter",pages:[{name:"A page",type:"text",html:"<h1>Heading</h1>"},{name:"Art",type:"image",src:"resources/image.png",caption:"Art"}]}]};
+  assert.ok(draftDocuments(v,"folder")[0].pages.every(p=>p.title.show===false));
+  assert.ok(draftDocuments(v,"folder",{showTitles:true})[0].pages.every(p=>p.title.show===true));
+});

@@ -2,7 +2,7 @@
   "id": "ai-campaign-assistant",
   "title": "AI Campaign Assistant",
   "description": "GM-only local journal archive, reviewable draft publisher and print companion. No AI service or server endpoint.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "authors": [
     {
       "name": "nwaters13"
@@ -22,5 +22,5 @@
   "socket": false,
   "url": "https://github.com/nwaters13/campaign_assistant-",
   "manifest": "https://raw.githubusercontent.com/nwaters13/campaign_assistant-/main/module.json",
-  "download": "https://raw.githubusercontent.com/nwaters13/campaign_assistant-/main/releases/ai-campaign-assistant-0.1.1.zip"
+  "download": "https://raw.githubusercontent.com/nwaters13/campaign_assistant-/main/releases/ai-campaign-assistant-0.1.2.zip"
 }

@@ -48,6 +48,7 @@ with sync_playwright() as pw:
  page.get_by_text("Created 1 new private journals",exact=False).wait_for()
  result=page.evaluate("created[0]")
  assert result["ownership"]=={"default":0} and result["pages"][0]["ownership"]=={"default":0}
+ assert result["pages"][0]["title"]["show"] is False
  assert "_id" not in result and result["folder"]=="freshfolder"
  html=result["pages"][0]["text"]["content"]
  assert "onerror" not in html and "<script" not in html and 'src="https:' not in html and "javascript:" not in html and "@UUID[Macro" not in html

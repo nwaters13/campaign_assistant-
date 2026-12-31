@@ -1,4 +1,4 @@
-# Validation report — 0.1.1
+# Validation report — 0.1.2
 
 Target: Foundry VTT 13.351 (latest official v13 release listed on December 30, 2026).
 Status: private test build; not tested inside a licensed live Foundry server.
@@ -31,3 +31,6 @@ CHROMIUM_PATH=/path/to/chromium python tests/browser_test.py
 7. Verify private installation or authorized manifest release from the GitHub repository.
 
 No production credentials, data or assets were used in the tests.
+
+## 0.1.2 regression
+- Native page title display defaults off for both text and image pages, with explicit opt-in. Node test verifies both paths; browser integration checks the default private create payload. Existing journals remain untouched.

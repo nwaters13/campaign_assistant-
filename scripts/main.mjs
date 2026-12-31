@@ -151,6 +151,7 @@ export function openAssistant(){
   importPane.append(el("h3","Import reviewed campaign draft"),el("p","Bring back an aca.draft.v1 JSON from your assistant. All new entries and pages have default NONE ownership. Originals are not updated, and no draft is shared with players."));
   const inp=el("input");inp.type="file";inp.accept=".json,application/json";importPane.append(inp);
   const importStatus=el("p","Select a draft file.","aca-status"), draftPreview=el("div",undefined,"aca-report");importPane.append(importStatus,draftPreview);
+  const showTitles=checkRow("Display Foundry page titles (optional; off by default)","yes","showtitles",importPane);
   const confirm=checkRow("I reviewed this draft and want to create NEW private journals.","yes","approve",importPane);confirm.disabled=true;
   let pending=null;
   const create=button("Create NEW private journals",async()=>{
@@ -159,7 +160,7 @@ export function openAssistant(){
       const F=CONFIG.Folder.documentClass,J=CONFIG.JournalEntry.documentClass;
       const folder=await F.create({name:"ACA Draft — "+pending.title+" — "+new Date().toISOString().slice(0,19).replace("T"," "),type:"JournalEntry"});
       if(!folder?.id)throw new Error("Draft folder not created.");
-      const docs=await J.createDocuments(draftDocuments(pending,folder.id));
+      const docs=await J.createDocuments(draftDocuments(pending,folder.id,{showTitles:showTitles.checked}));
       importStatus.textContent="Created "+docs.length+" new private journals in "+folder.name+". Review inside Foundry before sharing.";pending=null;confirm.checked=false;
     }catch(e){importStatus.textContent="Import stopped: "+e.message+". Check the draft folder for partial creations; no originals were changed.";pending=null;confirm.checked=false;}
     finally{inp.disabled=false;}

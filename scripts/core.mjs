@@ -156,7 +156,7 @@ export function validateDraft(input,dom=globalThis.document) {
   });
   return {title:name(input.title??"Campaign Draft","draft title"),journals,pageCount,normalizedPages:removed};
 }
-export function draftDocuments(validated,folderId) {
+export function draftDocuments(validated,folderId,{showTitles=false}={}) {
   return validated.journals.map(j=>({name:j.name,folder:folderId,ownership:{default:0},
-    pages:j.pages.map((p,i)=>({name:p.name,type:p.type,sort:(i+1)*100000,title:{show:true,level:1},ownership:{default:0},...(p.type==="text"?{text:{format:1,content:p.html}}:{src:p.src,image:{caption:p.caption}})}))}));
+    pages:j.pages.map((p,i)=>({name:p.name,type:p.type,sort:(i+1)*100000,title:{show:showTitles===true,level:1},ownership:{default:0},...(p.type==="text"?{text:{format:1,content:p.html}}:{src:p.src,image:{caption:p.caption}})}))}));
 }
